@@ -33,8 +33,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
 
-    <link rel="preload" as="image" href="welcome-photo.webp" type="image/webp">
-
+    
     <noscript><style>.loader-wrapper{display:none!important} body.locked{overflow:auto!important;height:auto!important} .welcome-screen{position:relative!important}</style></noscript>
 
     <style>
@@ -909,10 +908,7 @@
             <div class="welcome-grid-lines"></div>
             <h1 class="welcome-text-left gsap-welcome-left no-select">Welcome to</h1>
             <p class="welcome-text-right gsap-welcome-right no-select"><span>My Portfolio</span></p>
-            <picture>
-                <source srcset="welcome-photo.webp" type="image/webp">
-                <img src="welcome-photo.png" alt="" class="welcome-cutout gsap-welcome-photo" width="620" height="755" fetchpriority="high">
-            </picture>
+            <img src="welcome-photo.webp" data-fallback="welcome-photo.png" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback');}" alt="" class="welcome-cutout gsap-welcome-photo" width="620" height="755" fetchpriority="high">
             <div class="welcome-meta">
                 <span class="mono">( Portfolio — <span class="js-year">2026</span> )</span>
                 <span class="mono">Scroll ↓</span>
@@ -933,10 +929,7 @@
                 <div class="text-utkarsh gsap-title-left no-select" aria-hidden="true">Utkarsh</div>
                 <div class="text-shukla gsap-title-right no-select" aria-hidden="true">Shukla</div>
                 <div class="hero-image-box gsap-hero-img-box">
-                    <picture>
-                        <source srcset="cutout.webp" type="image/webp">
-                        <img src="cutout.png" alt="Utkarsh Shukla" class="holographic-cutout" width="912" height="1300">
-                    </picture>
+                    <img src="cutout.webp" data-fallback="cutout.png" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback');}" alt="Utkarsh Shukla" class="holographic-cutout" width="912" height="1300">
                     <div class="spin-badge" aria-hidden="true">
                         <svg viewBox="0 0 100 100"><defs><path id="circlePath" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#circlePath">Social Media • Strategy • Reels • Growth • </textPath></text></svg>
                         <i class="ri-sparkling-2-fill"></i>
@@ -989,10 +982,7 @@
             </div>
             <div class="about-grid">
                 <figure class="about-figure reveal-img">
-                    <picture>
-                        <source srcset="poster.webp" type="image/webp">
-                        <img src="poster.jpg" alt="Utkarsh Shukla by the sea in Mumbai" width="1467" height="1100" loading="lazy" data-parallax-img>
-                    </picture>
+                    <img src="poster.webp" data-fallback="poster.jpg" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback');}" alt="Utkarsh Shukla by the sea in Mumbai" width="1467" height="1100" loading="lazy" data-parallax-img>
                     <figcaption class="mono"><span>Utkarsh Shukla</span><span>Mumbai, IN</span></figcaption>
                 </figure>
                 <div>
@@ -1018,10 +1008,7 @@
                     <article class="exp-card spot">
                         <div class="exp-side">
                             <span class="exp-index">01</span>
-                            <picture>
-                                <source srcset="medh-logo.webp" type="image/webp">
-                                <img src="medh-logo.png" alt="MEDH logo" class="exp-logo" width="640" height="180" loading="lazy">
-                            </picture>
+                            <img src="medh-logo.webp" data-fallback="medh-logo.png" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback');}" alt="MEDH logo" class="exp-logo" width="640" height="180" loading="lazy">
                         </div>
                         <div class="exp-main">
                             <div class="card-top-row"><span class="exp-year">2026 — PRESENT</span><span class="exp-icon"><i class="ri-line-chart-fill"></i></span></div>
@@ -1130,7 +1117,7 @@
                 <div class="reel-stage">
                     <div class="reel-phone" data-speed="-0.08">
                         <div class="reel-screen">
-                            <video id="reel-video" src="reel-web.mp4" poster="reel-poster.webp" muted loop playsinline preload="none" aria-label="Reel featuring Utkarsh Shukla on camera"></video>
+                            <video id="reel-video" muted loop playsinline preload="none" aria-label="Reel featuring Utkarsh Shukla on camera"><source src="reel-web.mp4" type="video/mp4"><source src="video2.mp4" type="video/mp4"></video>
                             <div class="reel-ui">
                                 <div class="reel-top"><span class="reel-live">REEL</span><i class="ri-more-2-fill"></i></div>
                                 <button class="reel-sound" id="reel-sound" type="button" aria-pressed="false" data-cursor="Sound"><i class="ri-volume-mute-fill"></i><span>Tap for sound</span></button>
@@ -2127,6 +2114,7 @@ void main(){
            7. REEL VIDEO (lazy, play in view, sound toggle)
            ----------------------------------------------------------- */
         const reel = $('#reel-video'), soundBtn = $('#reel-sound');
+        if (reel) { const pi = new Image(); pi.onload = () => { reel.poster = pi.src; }; pi.src = 'reel-poster.webp'; }
         if (reel && 'IntersectionObserver' in window) {
             new IntersectionObserver((entries) => entries.forEach(en => {
                 if (en.isIntersecting) { if (!reduceMotion || !reel.muted) reel.play().catch(() => {}); }
