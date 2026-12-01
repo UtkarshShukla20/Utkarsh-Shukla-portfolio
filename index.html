@@ -184,7 +184,9 @@
            ========================================================= */
         .noise-bg { position: fixed; inset: 0; pointer-events: none; z-index: 9996; opacity: 0.06; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
         #smoke-canvas, #effects-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; }
-        #smoke-canvas { z-index: 0; opacity: 0.5; }
+        #smoke-canvas { z-index: 0; opacity: 0.45; }
+        #gl-bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.6s ease; }
+        #gl-bg.ready { opacity: 1; }
         #effects-canvas { z-index: 99999998; }
         .cursor-dot, .cursor-outline { position: fixed; top: 0; left: 0; border-radius: 50%; z-index: 99999999; pointer-events: none; display: none; }
         html.has-cursor .cursor-dot, html.has-cursor .cursor-outline { display: block; }
@@ -195,6 +197,8 @@
         .cursor-outline.hover { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(255, 214, 0, 0.14); }
         .cursor-outline.label { width: 86px; height: 86px; margin: -43px 0 0 -43px; background: var(--accent); border-color: var(--accent); }
         .cursor-outline.label span { opacity: 1; }
+        .cursor-outline.big { width: 150px; height: 150px; margin: -75px 0 0 -75px; background: #fff; border-color: #fff; mix-blend-mode: difference; }
+        .cursor-outline.big span { opacity: 0; }
 
         /* =========================================================
            4. NAVIGATION + FULLSCREEN MENU
@@ -274,7 +278,7 @@
             background:
                 radial-gradient(60% 55% at 50% 100%, rgba(255,214,0,0.22), transparent 70%),
                 radial-gradient(40% 40% at 85% 10%, rgba(0,229,255,0.08), transparent 70%),
-                var(--ink);
+                rgba(10,10,10,0.55);
         }
         .welcome-grid-lines { position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px); background-size: calc(100% / 6) 100%; }
         .welcome-text-left, .welcome-text-right { position: absolute; margin: 0; z-index: 2; line-height: 0.85; }
@@ -308,6 +312,7 @@
         .hero-image-box .arch-mask { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
         .hero-image-box img.holographic-cutout { position: absolute; bottom: 0; left: 50%; width: 128%; max-width: none; height: auto; translate: -50% 0; z-index: 5; filter: drop-shadow(0 -8px 25px rgba(255, 214, 0, 0.25)); }
         .hero-subtitle-badge {
+            min-width: 22ch; text-align: center;
             position: absolute; left: 50%; bottom: 0; translate: -50% 0; z-index: 10; white-space: nowrap;
             background: var(--accent); color: #000; font-family: var(--f-grotesk); font-weight: 700;
             font-size: clamp(0.72rem, 1.1vw, 0.95rem); letter-spacing: 0.32em; padding: 14px 28px; border-radius: 50px; text-transform: uppercase;
@@ -344,6 +349,20 @@
         @keyframes scrollDown { from { top: -100%; } to { top: 100%; } }
 
         /* marquee band */
+        /* manifesto: sticky scroll-story */
+        .manifesto { position: relative; z-index: 6; overflow: clip; }
+        .manifesto-pin { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--nav-h) + 2rem) var(--gutter) 3rem; }
+        .manifesto-kicker { display: flex; justify-content: space-between; color: var(--muted); margin-bottom: clamp(1.5rem, 4vh, 3rem); }
+        .m-line { display: block; font-family: var(--f-display); font-weight: 600; font-size: clamp(2.6rem, min(8.6vw, 14vh), 10.5rem); line-height: 0.98; letter-spacing: -0.05em; text-transform: uppercase; width: fit-content; max-width: 100%;
+            background-image: linear-gradient(90deg, var(--text) 0 50%, rgba(255,255,255,0.09) 50% 100%); background-size: 200.5% 100%; background-position: 0% 0;
+            -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .m-line.serif-line { font-family: var(--f-serif); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -0.035em; background-image: linear-gradient(90deg, var(--accent) 0 50%, rgba(255,214,0,0.12) 50% 100%); }
+        .m-line.indent { margin-left: 8vw; max-width: calc(100% - 8vw); }
+        .manifesto-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; margin-top: clamp(1.5rem, 5vh, 3.5rem); color: var(--muted); }
+        .manifesto-foot p { max-width: 380px; font-size: 1rem; color: #bdbab3; }
+        .js-anim .m-line { background-position: 100% 0; }
+        @media (max-width: 768px) { .m-line { font-size: clamp(2.4rem, 12vw, 4.4rem); } .m-line.indent { margin-left: 0; max-width: 100%; } .manifesto-foot { flex-direction: column; align-items: flex-start; } }
+
         .marquee-clip { position: relative; z-index: 11; overflow: hidden; padding: 2.5rem 0 1.5rem; margin-bottom: -1.5rem; }
         .marquee-band { position: relative; background: var(--accent); color: #0a0a0a; padding: 1.1rem 0; transform: rotate(-1.6deg) scale(1.04); overflow: hidden; box-shadow: 0 20px 60px rgba(255,214,0,0.15); }
         .marquee-track { display: flex; width: max-content; will-change: transform; }
@@ -356,7 +375,7 @@
         /* =========================================================
            7. ABOUT + STICKMAN WORD PLATFORMS
            ========================================================= */
-        .about-section { position: relative; z-index: 5; padding: clamp(7rem, 14vw, 12rem) var(--gutter) clamp(6rem, 10vw, 9rem); background: linear-gradient(180deg, transparent 0%, var(--ink) 18%); }
+        .about-section { position: relative; z-index: 5; padding: clamp(7rem, 14vw, 12rem) var(--gutter) clamp(6rem, 10vw, 9rem); background: transparent; }
         .about-grid { display: grid; grid-template-columns: minmax(220px, 0.42fr) 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
         .about-figure { position: sticky; top: calc(var(--nav-h) + 2rem); border-radius: var(--radius); overflow: hidden; aspect-ratio: 3 / 4; background: var(--ink-3); }
         .about-figure img { width: 100%; height: 118%; object-fit: cover; object-position: 62% 50%; }
@@ -390,7 +409,9 @@
         /* =========================================================
            8. HORIZONTAL EXPERIENCE TIMELINE
            ========================================================= */
-        .horizontal-section { position: relative; z-index: 5; background: var(--ink); overflow: hidden; }
+        .horizontal-section { position: relative; z-index: 5; background: transparent; overflow: hidden; }
+        .exp-ghost { position: absolute; left: 0; bottom: 4vh; z-index: 0; white-space: nowrap; pointer-events: none; font-family: var(--f-display); font-weight: 700; font-size: clamp(6rem, 22vw, 24rem); line-height: 0.8; letter-spacing: -0.06em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.07); }
+        .horizontal-wrapper { position: relative; z-index: 1; }
         .exp-header { position: absolute; top: calc(var(--nav-h) + 1rem); left: var(--gutter); right: var(--gutter); display: flex; justify-content: space-between; align-items: center; gap: 1rem; z-index: 3; border-top: 1px solid var(--line); padding-top: 1rem; }
         .exp-header h2 { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.4rem, 2.4vw, 2.2rem); letter-spacing: -0.02em; text-transform: uppercase; }
         .exp-header h2 .serif { text-transform: none; color: var(--accent); }
@@ -426,7 +447,7 @@
         /* =========================================================
            9. ON CAMERA (reel)
            ========================================================= */
-        .reel-section { position: relative; z-index: 5; padding: clamp(6rem, 12vw, 11rem) var(--gutter); background: var(--ink); overflow: hidden; }
+        .reel-section { position: relative; z-index: 5; padding: clamp(6rem, 12vw, 11rem) var(--gutter); background: transparent; overflow: hidden; perspective: 1200px; }
         .reel-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem, 6vw, 7rem); align-items: center; }
         .reel-copy p { margin-top: 2rem; max-width: 520px; font-size: 1.1rem; line-height: 1.75; color: #c9c6bf; }
         .reel-copy p strong { color: #fff; }
@@ -478,12 +499,13 @@
         /* =========================================================
            11. BENTO / CREATIVE ARSENAL
            ========================================================= */
-        .arsenal-wrap { position: relative; z-index: 6; background: var(--ink); }
+        .arsenal-wrap { position: relative; z-index: 6; background: linear-gradient(180deg, rgba(10,10,10,0.0), rgba(10,10,10,0.55) 20%, rgba(10,10,10,0.55) 80%, rgba(7,7,7,1)); }
         .bento-container { padding: clamp(5rem, 10vw, 9rem) var(--gutter) clamp(4rem, 8vw, 7rem); max-width: 1600px; margin: 0 auto; }
         .bento-title-big { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
         .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; grid-auto-rows: minmax(160px, auto); }
         .bento-box { background: linear-gradient(160deg, rgba(26,26,26,0.92), rgba(14,14,14,0.92)); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.4rem, 2.4vw, 2.4rem); display: flex; flex-direction: column; justify-content: center; transition: transform .5s var(--ease), border-color .4s; overflow: hidden; }
-        .bento-box:hover { transform: translateY(-4px); border-color: rgba(255,214,0,0.55); }
+        .bento-box:hover { border-color: rgba(255,214,0,0.55); }
+        .tilt { transform-style: preserve-3d; will-change: transform; }
         .box-editing { grid-column: span 12; }
         .box-media { grid-column: span 7; }
         .box-code { grid-column: span 5; }
@@ -618,7 +640,7 @@
         .services-section { position: relative; z-index: 6; padding: clamp(4rem, 8vw, 7rem) var(--gutter) clamp(5rem, 10vw, 9rem); max-width: 1600px; margin: 0 auto; }
         .srv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
         .srv-card { background: linear-gradient(160deg, rgba(26,26,26,0.92), rgba(14,14,14,0.92)); border: 1px solid var(--line); border-radius: 26px; padding: clamp(1.8rem, 3vw, 3rem); display: flex; flex-direction: column; gap: 1.6rem; transition: transform .5s var(--ease), border-color .4s; }
-        .srv-card:hover { transform: translateY(-5px); border-color: rgba(255,214,0,0.6); }
+        .srv-card:hover { border-color: rgba(255,214,0,0.6); }
         .srv-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; }
         .srv-num { font-family: var(--f-mono); color: var(--muted); font-size: 0.76rem; letter-spacing: 0.14em; }
         .srv-icon { width: 58px; height: 58px; background: var(--accent); border-radius: 18px; display: grid; place-items: center; font-size: 1.7rem; color: #000; transition: transform .6s var(--ease); }
@@ -711,7 +733,8 @@
             .logo-text em { display: none; }
             .welcome-cutout { height: 66vh; }
             .welcome-text-left { top: 16%; font-size: clamp(3.4rem, 16vw, 6rem); }
-            .welcome-text-right { bottom: 24%; font-size: clamp(3rem, 14vw, 5.5rem); }
+            .welcome-text-right { top: 25%; bottom: auto; left: var(--gutter); right: auto; text-align: left; white-space: nowrap; font-size: clamp(2.4rem, 12vw, 5.5rem); z-index: 6; }
+            .welcome-cutout { height: 58vh; }
             .welcome-meta { bottom: 1.2rem; }
             .hero-stage { gap: clamp(7rem, 30vh, 14rem); min-height: 58vh; }
             .text-utkarsh, .text-shukla { font-size: 21.5vw; }
@@ -829,6 +852,7 @@
     </div>
 
     <!-- CANVASES / GRAIN / CURSOR -->
+    <canvas id="gl-bg" aria-hidden="true"></canvas>
     <canvas id="smoke-canvas" aria-hidden="true"></canvas>
     <canvas id="effects-canvas" aria-hidden="true"></canvas>
     <div class="noise-bg" aria-hidden="true"></div>
@@ -918,7 +942,7 @@
                         <i class="ri-sparkling-2-fill"></i>
                     </div>
                 </div>
-                <div class="hero-subtitle-badge gsap-badge no-select">Social Media Strategist</div>
+                <div class="hero-subtitle-badge gsap-badge no-select" id="role-badge" aria-label="Social Media Strategist">Social Media Strategist</div>
             </div>
 
             <div class="hero-bottom">
@@ -944,6 +968,18 @@
                 <div class="marquee-item"><span>Social Media Strategy</span><i class="ri-asterisk"></i><span class="serif">Content Strategy</span><i class="ri-asterisk"></i><span>Viral Reels</span><i class="ri-asterisk"></i><span class="serif">Video Editing</span><i class="ri-asterisk"></i><span>Digital Journalism</span><i class="ri-asterisk"></i><span class="serif">Analytics</span><i class="ri-asterisk"></i><span>AI Workflows</span><i class="ri-asterisk"></i></div>
             </div>
         </div></div>
+
+        <!-- MANIFESTO (sticky scroll-story) -->
+        <section class="manifesto" id="manifesto" aria-label="Approach">
+            <div class="manifesto-pin">
+                <div class="manifesto-kicker mono"><span>( The playbook )</span><span>Hook → Retain → Convert</span></div>
+                <span class="m-line" data-cursor-big>Stop the scroll.</span>
+                <span class="m-line serif-line indent" data-cursor-big>Hold the watch-time.</span>
+                <span class="m-line" data-cursor-big>Turn scrollers</span>
+                <span class="m-line indent" data-cursor-big>into communities.</span>
+                <div class="manifesto-foot mono"><span>Strategy · Reels · Analytics</span><p>Data-backed, high-retention narratives — engineered with 3-second hooks, psychological pacing and real performance tracking.</p></div>
+            </div>
+        </section>
 
         <!-- ABOUT -->
         <section class="about-section" id="about">
@@ -975,6 +1011,7 @@
                 <div class="exp-progress" aria-hidden="true"><span id="exp-progress-bar"></span></div>
                 <span class="section-index">(03) — Scroll →</span>
             </div>
+            <div class="exp-ghost" aria-hidden="true">Experience — Ventures — Experience</div>
             <div class="horizontal-wrapper">
                 <!-- Panel 1 -->
                 <div class="panel">
@@ -1498,6 +1535,71 @@
             return $$('.w', el);
         }
 
+
+        /* -----------------------------------------------------------
+           0b. WEBGL LIQUID-GOLD BACKGROUND (no library)
+           ----------------------------------------------------------- */
+        const glState = { mx: 0.5, my: 0.6, tmx: 0.5, tmy: 0.6, scroll: 0 };
+        (function initGL() {
+            const c = document.getElementById('gl-bg');
+            if (!c) return;
+            const gl = c.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+            if (!gl) { c.remove(); return; }
+            const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+            const fs = `precision mediump float;
+uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+void main(){
+  vec2 uv=gl_FragCoord.xy/r; float asp=r.x/r.y;
+  vec2 p=vec2(uv.x*asp,uv.y); vec2 mm=vec2(m.x*asp,m.y);
+  float tt=t*.045;
+  p+= (mm-vec2(.5*asp,.5))*.12;
+  vec2 q=vec2(fbm(p*1.5+vec2(0.,tt)),fbm(p*1.5+vec2(5.2,-tt)));
+  vec2 w=vec2(fbm(p*1.5+2.2*q+vec2(1.7,9.2)+tt*1.3),fbm(p*1.5+2.2*q+vec2(8.3,2.8)-tt+s*.8));
+  float f=fbm(p*1.3+2.6*w);
+  vec3 gold=vec3(1.,.78,.0), cyan=vec3(0.,.75,.9);
+  vec3 col=vec3(.022,.021,.02);
+  col=mix(col,gold*.42,smoothstep(.52,1.02,f));
+  col=mix(col,gold*.9,smoothstep(.78,1.05,f)*.55);
+  col+=cyan*.10*smoothstep(.55,.95,w.y)*(1.-f);
+  float d=distance(p,mm); col+=gold*.22*exp(-d*d*5.)*f;
+  float ridge=smoothstep(.015,.0,abs(fract(f*6.)-.5)-.47); col+=gold*.05*ridge;
+  col*=1.-.75*pow(length(uv-vec2(.5,.45))*1.15,2.);
+  gl_FragColor=vec4(col,1.);
+}`;
+            const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+            const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
+            if (!v || !f) { c.remove(); return; }
+            const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr);
+            if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { c.remove(); return; }
+            gl.useProgram(pr);
+            const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+            const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+            const U = { r: gl.getUniformLocation(pr, 'r'), t: gl.getUniformLocation(pr, 't'), m: gl.getUniformLocation(pr, 'm'), s: gl.getUniformLocation(pr, 's') };
+            const scale = innerWidth < 768 ? 0.35 : 0.5;
+            const size = () => { c.width = Math.ceil(innerWidth * scale); c.height = Math.ceil(innerHeight * scale); gl.viewport(0, 0, c.width, c.height); };
+            size(); window.addEventListener('resize', size);
+            window.addEventListener('pointermove', (e) => { glState.tmx = e.clientX / innerWidth; glState.tmy = 1 - e.clientY / innerHeight; }, { passive: true });
+            const start = performance.now();
+            const frame = (now) => {
+                if (!document.hidden) {
+                    glState.mx += (glState.tmx - glState.mx) * 0.05; glState.my += (glState.tmy - glState.my) * 0.05;
+                    gl.uniform2f(U.r, c.width, c.height);
+                    gl.uniform1f(U.t, reduceMotion ? 12 : (now - start) / 1000 + 12);
+                    gl.uniform2f(U.m, glState.mx, glState.my);
+                    gl.uniform1f(U.s, glState.scroll);
+                    gl.drawArrays(gl.TRIANGLES, 0, 3);
+                }
+                if (!reduceMotion) requestAnimationFrame(frame);
+            };
+            requestAnimationFrame(frame);
+            c.classList.add('ready');
+            if (reduceMotion) window.addEventListener('resize', () => requestAnimationFrame(frame));
+        })();
+
         /* -----------------------------------------------------------
            1. SMOOTH SCROLL (Lenis) + ANCHORS
            ----------------------------------------------------------- */
@@ -1590,8 +1692,8 @@
             })();
             document.addEventListener('mouseover', (e) => {
                 const el = e.target.closest('a, button, .about-highlight, .app-card, .tag, .code-tag, .box-video, .influra-card, .cap-row, [data-cursor]');
-                cursorOutline.classList.remove('hover', 'label');
-                if (!el) return;
+                cursorOutline.classList.remove('hover', 'label', 'big');
+                if (!el) { if (e.target.closest('[data-cursor-big], .display-title, .text-utkarsh, .text-shukla, .footer-big, .exp-title')) cursorOutline.classList.add('big'); return; }
                 const label = el.getAttribute('data-cursor') || (el.matches('.about-highlight') ? 'Decode' : (el.matches('a[target="_blank"]') ? 'Open' : ''));
                 if (label) { cursorText.textContent = label; cursorOutline.classList.add('label'); }
                 else cursorOutline.classList.add('hover');
@@ -1622,6 +1724,47 @@
                 });
             });
         }
+
+        /* 3D tilt cards */
+        if (finePointer && hasGSAP && !reduceMotion) {
+            $$('.exp-card, .srv-card, .bento-box, .influra-card').forEach(el => {
+                el.classList.add('tilt');
+                gsap.set(el, { transformPerspective: 1100 });
+                const rx = gsap.quickTo(el, 'rotationX', { duration: 0.6, ease: 'power3.out' });
+                const ry = gsap.quickTo(el, 'rotationY', { duration: 0.6, ease: 'power3.out' });
+                const amt = el.matches('.box-editing, .influra-card, .exp-card') ? 3 : 6;
+                el.addEventListener('mousemove', (e) => {
+                    const r = el.getBoundingClientRect();
+                    ry(((e.clientX - r.left) / r.width - 0.5) * amt);
+                    rx(-((e.clientY - r.top) / r.height - 0.5) * amt);
+                });
+                el.addEventListener('mouseleave', () => { rx(0); ry(0); });
+            });
+        }
+
+        /* role scramble in the hero badge (all roles from the About copy) */
+        (function roleScramble() {
+            const el = document.getElementById('role-badge');
+            if (!el || reduceMotion) return;
+            const roles = ['Social Media Strategist', 'Content Strategist', 'Social Media Strategist', 'Video Editor', 'Social Media Strategist', 'Digital Journalist'];
+            const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+/<>';
+            let i = 0;
+            const scramble = (to) => {
+                const from = el.textContent, len = Math.max(from.length, to.length);
+                let frame = 0; const total = 22;
+                const step = () => {
+                    let out = '';
+                    for (let k = 0; k < len; k++) {
+                        const reveal = (frame / total) * len > k;
+                        out += reveal ? (to[k] || '') : (to[k] === ' ' ? ' ' : glyphs[(Math.random() * glyphs.length) | 0]);
+                    }
+                    el.textContent = out;
+                    if (++frame <= total) requestAnimationFrame(step); else el.textContent = to;
+                };
+                step();
+            };
+            setInterval(() => { if (document.hidden) return; i = (i + 1) % roles.length; scramble(roles[i]); }, 2800);
+        })();
 
         /* -----------------------------------------------------------
            4. STICKMAN PARKOUR ENGINE (original feature, kept + toggle)
@@ -1750,7 +1893,7 @@
             spawnFloatingXP(hero.x, hero.y - 30, '⚡ SUPER FLIP!', '#ffd600');
         });
 
-        const platformSel = '.hero-image-box, .hero-subtitle-badge, .exp-card, .capabilities-heading, .cap-row, .bento-box, .srv-card, .influra-card, .huge-contact, .footer-col, .reel-phone, .display-title';
+        const platformSel = '.m-line, .hero-image-box, .hero-subtitle-badge, .exp-card, .capabilities-heading, .cap-row, .bento-box, .srv-card, .influra-card, .huge-contact, .footer-col, .reel-phone, .display-title';
         function updateScrollPlatformTarget() {
             if (document.body.classList.contains('locked')) return;
             const welcomeScreen = $('.welcome-screen');
@@ -1952,6 +2095,7 @@
             const y = window.scrollY;
             const docH = document.documentElement.scrollHeight - innerHeight;
             if (progressBar) progressBar.style.transform = `scaleX(${docH > 0 ? y / docH : 0})`;
+            glState.scroll = docH > 0 ? y / docH : 0;
             onScrollNav(y);
             updateScrollPlatformTarget();
         }
@@ -2165,6 +2309,27 @@
                 });
             }
 
+            /* manifesto: sticky scroll-story, lines fill one by one */
+            document.documentElement.classList.add('js-anim');
+            const mLines = $$('.m-line');
+            const mTl = gsap.timeline({ scrollTrigger: { trigger: '.manifesto', start: 'top top', end: '+=230%', pin: true, scrub: 1, anticipatePin: 1, onUpdate: () => updateScrollPlatformTarget() } });
+            mLines.forEach((l, k) => mTl.to(l, { backgroundPosition: '0% 0', ease: 'none', duration: 1 }, k * 0.9));
+            mTl.from('.manifesto-foot', { opacity: 0, y: 30, duration: 0.6 }, '-=0.4');
+
+            /* cinematic paper curtain */
+            gsap.fromTo('.paper', { scale: 0.9, borderRadius: '90px 90px 0 0' }, { scale: 1, borderRadius: '48px 48px 0 0', ease: 'none', transformOrigin: '50% 0%', scrollTrigger: { trigger: '.paper', start: 'top bottom', end: 'top 20%', scrub: true } });
+
+            /* reel phone swings in in 3D */
+            gsap.fromTo('.reel-phone', { rotationY: -32, rotationX: 10, rotationZ: -4 }, { rotationY: 0, rotationX: 0, rotationZ: 0, ease: 'none', transformPerspective: 1200, scrollTrigger: { trigger: '.reel-section', start: 'top bottom', end: 'center center', scrub: true } });
+
+            /* hero image 3D tilt follows mouse */
+            if (finePointer) {
+                gsap.set('.hero-image-box', { transformPerspective: 1000 });
+                const hrx = gsap.quickTo('.hero-image-box', 'rotationX', { duration: 1, ease: 'power3.out' });
+                const hry = gsap.quickTo('.hero-image-box', 'rotationY', { duration: 1, ease: 'power3.out' });
+                $('#hero-main').addEventListener('mousemove', (e) => { hry((e.clientX / innerWidth - 0.5) * 16); hrx(-(e.clientY / innerHeight - 0.5) * 10); });
+            }
+
             /* word reveals for display titles */
             $$('[data-split]').forEach(el => {
                 const words = splitWords(el);
@@ -2206,6 +2371,7 @@
                         }
                     }
                 });
+                gsap.to('.exp-ghost', { x: () => -dist() * 0.35, ease: 'none', scrollTrigger: { trigger: '.horizontal-section', start: 'top top', end: () => '+=' + dist(), scrub: 1, invalidateOnRefresh: true } });
                 $$('.exp-card').forEach(card => {
                     gsap.from(card.querySelectorAll('.exp-index, .exp-title, .exp-desc'), {
                         y: 40, opacity: 0, stagger: 0.08, duration: 0.8, ease: 'power3.out',
