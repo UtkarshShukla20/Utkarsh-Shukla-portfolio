@@ -654,6 +654,44 @@
         .inf-tag, .inf-btn, .inf-ticker { background: #2b1d14; }
 
         /* =========================================================
+           13d. INFLURA SLIDE CARD — corner promo with Instagram glow
+           ========================================================= */
+        .promo { position: fixed; left: 14px; bottom: 14px; z-index: 585; width: 280px; transform: translateX(calc(-100% - 40px)); opacity: 0; transition: transform 1s var(--spring), opacity .5s; }
+        .promo.show { transform: none; opacity: 1; }
+        .promo.hide, body.menu-open .promo, body.locked .promo { transform: translateX(calc(-100% - 40px)); opacity: 0; pointer-events: none; }
+        .promo-glow { position: absolute; inset: -12px; z-index: -1; border-radius: 32px; background: conic-gradient(from var(--ang), #f9ce34, #ee2a7b, #6228d7, #ee2a7b, #f9ce34); filter: blur(22px); opacity: .55; animation: ang 6s linear infinite, igPulse 2.8s ease-in-out infinite alternate; pointer-events: none; }
+        @keyframes igPulse { to { opacity: .9; scale: 1.05; } }
+        .promo-card { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 10px; border-radius: 22px; background: rgba(26,20,15,.9); color: #f4efe6; border: 1.5px solid rgba(255,255,255,.2); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+        html.day .promo-card { background: rgba(251,248,242,.94); color: #2b1d14; border-color: rgba(43,29,20,.18); }
+        .promo-ring { width: 48px; height: 48px; flex-shrink: 0; padding: 2.5px; border-radius: 50%; background: conic-gradient(from var(--ang), #f9ce34, #ee2a7b, #6228d7, #f9ce34); animation: ang 4s linear infinite; }
+        .promo-ava { width: 100%; height: 100%; display: grid; place-items: center; border-radius: 50%; border: 2.5px solid #1a140f; background: #2b1d14; color: #c9a063; font-family: var(--serif); font-size: 1.1rem; }
+        html.day .promo-ava { border-color: #fbf8f2; }
+        .promo-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+        .promo-text b { font-size: .92rem; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+        .promo-text small { font-family: var(--mono); font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; color: #ee2a7b; }
+        html.day .promo-text small { color: #c1195f; }
+        .promo-slides { position: relative; display: block; height: 1.4em; overflow: hidden; font-size: .8rem; color: var(--muted); }
+        .promo-slides span { position: absolute; left: 0; top: 0; white-space: nowrap; transform: translateY(110%); opacity: 0; transition: transform .6s var(--ease), opacity .45s; }
+        .promo-slides span.on { transform: none; opacity: 1; }
+        .promo-slides span.out { transform: translateY(-110%); opacity: 0; }
+        .promo-go { width: 32px; height: 32px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg, #f9ce34, #ee2a7b 55%, #6228d7); color: #fff; font-weight: 700; transition: transform .45s var(--spring); }
+        .promo-card:hover .promo-go { transform: rotate(45deg) scale(1.08); }
+        .promo-x { position: absolute; top: -9px; right: -9px; z-index: 2; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #2b1d14; color: #f4efe6; border: 1.5px solid rgba(255,255,255,.3); font-size: .95rem; line-height: 1; opacity: 0; transition: opacity .25s; }
+        .promo:hover .promo-x, .promo-x:focus-visible { opacity: 1; }
+        html.day .promo-x { background: #f4efe6; color: #2b1d14; border-color: rgba(43,29,20,.3); }
+        @media (hover: none) { .promo-x { opacity: 1; } }
+        @media (max-width: 1399px) { .promo { bottom: 88px; } }
+        @media (max-width: 640px) {
+            /* phones: Instagram-story bubble, tap to open */
+            .promo { left: 12px; bottom: 74px; width: auto; }
+            .promo-card { padding: 4px; border-radius: 50%; }
+            .promo-text, .promo-go { display: none; }
+            .promo-ring { width: 54px; height: 54px; }
+            .promo-glow { inset: -8px; border-radius: 50%; }
+            .promo-x { top: -6px; right: -6px; width: 20px; height: 20px; font-size: .8rem; }
+        }
+
+        /* =========================================================
            13b. DAY / NIGHT SWITCH + DAY PALETTE
            ========================================================= */
         .mode { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.12); flex-shrink: 0; }
@@ -851,6 +889,21 @@
             </div>
             <span class="mono muted">Mumbai, Maharashtra, India</span>
         </div>
+    </div>
+
+    <!-- INFLURA SLIDE CARD (corner) -->
+    <div class="promo" id="promo">
+        <span class="promo-glow" aria-hidden="true"></span>
+        <a class="promo-card" href="https://utkarshshuklatemplates.github.io/Social-Media-Services-Influra-Socialites/" target="_blank" rel="noopener" aria-label="Influra Socialites — my growth and branding studio (opens in a new tab)">
+            <span class="promo-ring" aria-hidden="true"><span class="promo-ava">IS</span></span>
+            <span class="promo-text" aria-hidden="true">
+                <small>My agency</small>
+                <b>Influra Socialites</b>
+                <span class="promo-slides"><span>Instagram reel growth</span><span>YouTube &amp; X hashtags</span><span>Meme-page ads</span><span>Websites, end-to-end</span></span>
+            </span>
+            <span class="promo-go" aria-hidden="true">↗</span>
+        </a>
+        <button class="promo-x" id="promo-x" type="button" aria-label="Hide Influra Socialites card">×</button>
     </div>
 
     <!-- EDITING TIMELINE HUD: scroll = playhead, clips = sections -->
@@ -1793,6 +1846,23 @@
             requestAnimationFrame(frame);
         }
 
+        /* Influra slide card: rotating lines, slide in after the intro, closable */
+        const promo = $('#promo');
+        let promoOff = false; try { promoOff = sessionStorage.getItem('promo-off') === '1'; } catch (e) {}
+        (function promoSlides() {
+            const sl = $$('.promo-slides span', promo); let i = 0;
+            if (!sl.length) return;
+            sl[0].classList.add('on');
+            if (RM) return;
+            setInterval(() => {
+                if (document.hidden) return;
+                const cur = sl[i]; i = (i + 1) % sl.length; const nx = sl[i];
+                cur.classList.remove('on'); cur.classList.add('out');
+                nx.style.transition = 'none'; nx.classList.remove('out'); void nx.offsetWidth; nx.style.transition = ''; nx.classList.add('on');
+            }, 2600);
+        })();
+        $('#promo-x').addEventListener('click', () => { promo.classList.add('hide'); try { sessionStorage.setItem('promo-off', '1'); } catch (e) {} });
+
         /* -----------------------------------------------------------
            10. LOADER — film countdown 3·2·1 → name reveal → wipe up
            ----------------------------------------------------------- */
@@ -1807,6 +1877,7 @@
             requestAnimationFrame(frame);
             requestAnimationFrame(() => document.body.classList.add('intro'));
             if (lenis) lenis.start();
+            if (!promoOff) setTimeout(() => promo.classList.add('show'), RM ? 0 : 1800);
             setTimeout(() => loader && loader.remove(), 1300);
         }
 
