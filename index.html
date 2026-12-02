@@ -297,12 +297,12 @@
         .hero-l.live { pointer-events: auto; }
         .hero-meta { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); border-top: 1.5px solid var(--bd); padding-top: 12px; }
         .hero-meta b { color: var(--text); font-weight: 700; }
-        .hero-stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; perspective: 1200px; padding-bottom: 46px; }
+        .hero-stage { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); place-items: center; perspective: 1200px; padding-bottom: 46px; }
         .hero-stage > * { grid-area: 1 / 1; }
-        .hn { font-family: var(--f); font-weight: 800; font-size: clamp(4rem, 15.5vw, 16.5rem); line-height: .8; letter-spacing: -.07em; white-space: nowrap; padding: 0 .04em .06em; will-change: transform; }
-        .hn-1 { align-self: start; z-index: 1; }
-        .hn-2 { align-self: end; z-index: 3; filter: drop-shadow(0 16px 40px rgba(0,0,0,.6)); }
-        .hero-card { position: relative; z-index: 2; height: min(54vh, 540px); aspect-ratio: 3 / 4; border-radius: 44px; background: radial-gradient(90% 70% at 50% 100%, rgba(201,160,99,.6), rgba(184,118,62,.2) 45%, rgba(36,28,22,.92) 78%); border: 1.5px solid rgba(255,255,255,.3); box-shadow: 0 50px 120px rgba(0,0,0,.65), 0 0 90px rgba(201,160,99,.16), inset 0 1px 0 rgba(255,255,255,.22); transform-style: preserve-3d; will-change: transform; }
+        .hn { font-family: var(--f); font-weight: 800; font-size: clamp(4rem, 11.5vw, 13rem); line-height: .8; letter-spacing: -.07em; white-space: nowrap; padding: 0 .04em .06em; will-change: transform; }
+        .hn-1 { align-self: start; justify-self: start; z-index: 1; }
+        .hn-2 { align-self: end; justify-self: end; z-index: 1; }
+        .hero-card { position: relative; z-index: 2; height: min(54vh, 540px); aspect-ratio: 3 / 4; border-radius: 44px; background: radial-gradient(90% 70% at 50% 100%, rgba(201,160,99,.55), rgba(184,118,62,.18) 45%, rgba(36,28,22,.38) 80%); -webkit-backdrop-filter: blur(16px) saturate(120%); backdrop-filter: blur(16px) saturate(120%); border: 1.5px solid rgba(255,255,255,.3); box-shadow: 0 50px 120px rgba(0,0,0,.65), 0 0 90px rgba(201,160,99,.16), inset 0 1px 0 rgba(255,255,255,.22); will-change: transform; }
         .hc-img { position: absolute; bottom: 0; left: 50%; width: 120%; max-width: none; height: auto; transform: translateX(-50%); filter: drop-shadow(0 -8px 28px rgba(201,160,99,.25)); clip-path: inset(-60% 8.4% 0 8.4% round 0 0 44px 44px); }
         .hc-vf { position: absolute; inset: 14px; pointer-events: none; z-index: 2; }
         .hc-vf i { position: absolute; width: 22px; height: 22px; border: 2px solid rgba(255,255,255,.7); }
@@ -313,7 +313,7 @@
         .hc-rec { position: absolute; top: 24px; left: 26px; z-index: 3; display: inline-flex; align-items: center; gap: 6px; font-size: .62rem; color: #fff; }
         .hc-rec i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); animation: recBlink 1s steps(1) infinite; }
         .role-badge { position: absolute; left: 50%; bottom: 0; z-index: 5; transform: translateX(-50%); min-width: 22ch; text-align: center; white-space: nowrap; padding: 13px 26px; border-radius: 999px; background: var(--accent); color: #000; font-family: var(--mono); font-weight: 700; font-size: clamp(.66rem, 1vw, .82rem); letter-spacing: .2em; text-transform: uppercase; box-shadow: 0 14px 40px rgba(201,160,99,.4); }
-        .hc-chip { justify-self: end; align-self: center; z-index: 4; margin-right: 2%; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgba(36,28,22,.72); border: 1.5px solid var(--bd); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #e6dccd; font-size: .68rem; }
+        .hc-chip { position: absolute; right: 0; top: 30%; transform: translateY(-50%); z-index: 4; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgba(36,28,22,.72); border: 1.5px solid var(--bd); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #e6dccd; font-size: .68rem; }
         .hc-chip i { color: var(--accent); font-size: .95rem; }
         .hero-bottom { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1.5rem; }
         .hero-intro { max-width: 440px; font-size: clamp(1.1rem, 1.6vw, 1.45rem); line-height: 1.35; font-weight: 500; letter-spacing: -.02em; color: var(--muted); }
@@ -637,7 +637,9 @@
         .xp-title, .cap h3, .srv h3 { line-height: 1.02; }
         .wordmark { letter-spacing: -.03em; }
         .hn-1.grad { background-image: linear-gradient(180deg, #f4efe6 30%, #b3a593 115%); }
-        html.day .hn-2 { filter: drop-shadow(0 0 1px #f4efe6) drop-shadow(0 0 1px #f4efe6) drop-shadow(0 10px 22px rgba(43,29,20,.18)); }
+        html.day .hero-card { background: radial-gradient(90% 70% at 50% 100%, rgba(201,160,99,.6), rgba(201,160,99,.2) 45%, rgba(244,239,230,.42) 80%); border-color: rgba(43,29,20,.22); }
+        html.day .hc-rec { color: #2b1d14; }
+        html.day .hc-vf i { border-color: rgba(43,29,20,.55); }
         html.day .hn-1.grad { background-image: linear-gradient(180deg, #2b1d14 30%, #7a5a43 115%); }
         .grad-gold, .grad-warm { background-image: linear-gradient(100deg, #efdcb8, #c9a063 40%, #b8763e 75%, #a5523a); }
         html.day .grad-gold, html.day .grad-warm { background-image: linear-gradient(100deg, #6b3f22, #a0612f 45%, #b8763e 70%, #8b4a2e); }
@@ -674,7 +676,6 @@
         html.day .wl-photo { filter: drop-shadow(0 20px 40px rgba(0,0,0,.2)); }
         html.day .wl-scroll::after { background: linear-gradient(var(--accent-ink), transparent); }
         html.day .hero-card { box-shadow: 0 40px 100px rgba(0,0,0,.28), 0 0 80px rgba(201,160,99,.28), inset 0 1px 0 rgba(255,255,255,.22); }
-        html.day .hn-2 { filter: drop-shadow(0 10px 24px rgba(0,0,0,.16)); }
         html.day .hc-chip, html.day .chip { background: rgba(255,255,255,.85); border-color: var(--bd); color: #2b1d14; }
         html.day .hc-chip i { color: var(--accent-ink); }
         html.day .btn-ghost { background: rgba(0,0,0,.05); color: #2b1d14; }
@@ -738,6 +739,8 @@
             .t-7, .t-5 { grid-column: span 12; }
             .f-cols { grid-template-columns: 1fr 1fr; }
             .hc-chip { display: none; }
+            .hn-1, .hn-2 { justify-self: center; }
+            .hn { font-size: 17vw; }
         }
         @media (max-width: 640px) {
             body { font-size: 16px; }
